@@ -1,0 +1,892 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Blog Đẹp</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      :root {
+        --bg: #0b1020;
+        --bg-soft: rgba(255, 255, 255, 0.06);
+        --bg-card: rgba(255, 255, 255, 0.08);
+        --line: rgba(255, 255, 255, 0.12);
+        --text: #f8fafc;
+        --muted: #b6c2d9;
+        --primary: #7c3aed;
+        --secondary: #06b6d4;
+        --accent: #f59e0b;
+        --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+        --radius: 24px;
+        --max-width: 1200px;
+      }
+
+      body {
+        font-family: "Be Vietnam Pro", sans-serif;
+        background:
+          radial-gradient(
+            circle at top left,
+            rgba(124, 58, 237, 0.25),
+            transparent 30%
+          ),
+          radial-gradient(
+            circle at top right,
+            rgba(6, 182, 212, 0.2),
+            transparent 30%
+          ),
+          linear-gradient(135deg, #07111f, #0b1020 45%, #111827);
+        color: var(--text);
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      a {
+        text-decoration: none;
+        color: inherit;
+      }
+
+      img {
+        max-width: 100%;
+        display: block;
+      }
+
+      .container {
+        width: min(100% - 32px, var(--max-width));
+        margin: 0 auto;
+      }
+
+      .blur {
+        position: fixed;
+        inset: auto;
+        border-radius: 999px;
+        filter: blur(100px);
+        opacity: 0.4;
+        z-index: 0;
+        pointer-events: none;
+      }
+
+      .blur-1 {
+        width: 260px;
+        height: 260px;
+        top: 80px;
+        left: -40px;
+        background: #7c3aed;
+      }
+
+      .blur-2 {
+        width: 320px;
+        height: 320px;
+        right: -80px;
+        top: 320px;
+        background: #06b6d4;
+      }
+
+      .site {
+        position: relative;
+        z-index: 1;
+      }
+
+      .navbar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        backdrop-filter: blur(14px);
+        background: rgba(11, 16, 32, 0.55);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      }
+
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        min-height: 78px;
+        gap: 20px;
+      }
+
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 800;
+        font-size: 1.1rem;
+        letter-spacing: 0.3px;
+      }
+
+      .logo-badge {
+        width: 42px;
+        height: 42px;
+        border-radius: 14px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        box-shadow: 0 10px 30px rgba(124, 58, 237, 0.35);
+        font-weight: 800;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .nav-links a {
+        color: var(--muted);
+        padding: 10px 14px;
+        border-radius: 999px;
+        transition: 0.3s ease;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.active {
+        color: white;
+        background: rgba(255, 255, 255, 0.08);
+      }
+
+      .nav-btn {
+        padding: 12px 18px;
+        border-radius: 14px;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+        font-weight: 700;
+        box-shadow: 0 10px 30px rgba(6, 182, 212, 0.2);
+      }
+
+      .hero {
+        padding: 72px 0 36px;
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 28px;
+        align-items: stretch;
+      }
+
+      .hero-main,
+      .hero-side,
+      .card,
+      .newsletter {
+        background: var(--bg-card);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(18px);
+      }
+
+      .hero-main {
+        border-radius: 32px;
+        padding: 42px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-main::before {
+        content: "";
+        position: absolute;
+        inset: auto -60px -60px auto;
+        width: 220px;
+        height: 220px;
+        border-radius: 50%;
+        background: radial-gradient(
+          circle,
+          rgba(124, 58, 237, 0.35),
+          transparent 65%
+        );
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 14px;
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        background: rgba(255, 255, 255, 0.06);
+        border-radius: 999px;
+        color: #ddd6fe;
+        font-size: 0.9rem;
+        margin-bottom: 18px;
+      }
+
+      .hero-main h1 {
+        font-size: clamp(2.4rem, 5vw, 4.6rem);
+        line-height: 1.05;
+        letter-spacing: -1.5px;
+        margin-bottom: 18px;
+      }
+
+      .hero-main h1 span {
+        background: linear-gradient(90deg, #fff, #c4b5fd, #67e8f9);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+      }
+
+      .hero-main p {
+        color: var(--muted);
+        font-size: 1.05rem;
+        line-height: 1.8;
+        max-width: 640px;
+        margin-bottom: 28px;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .btn-primary,
+      .btn-secondary {
+        padding: 14px 20px;
+        border-radius: 16px;
+        font-weight: 700;
+        transition: 0.3s ease;
+      }
+
+      .btn-primary {
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+        color: white;
+      }
+
+      .btn-secondary {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        color: white;
+      }
+
+      .btn-primary:hover,
+      .btn-secondary:hover,
+      .card:hover,
+      .hero-side:hover {
+        transform: translateY(-4px);
+      }
+
+      .hero-side {
+        border-radius: 28px;
+        padding: 24px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 20px;
+      }
+
+      .hero-image {
+        border-radius: 22px;
+        min-height: 240px;
+        background:
+          linear-gradient(
+            135deg,
+            rgba(124, 58, 237, 0.65),
+            rgba(6, 182, 212, 0.55)
+          ),
+          url("https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=1200&q=80")
+            center/cover;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-image::after {
+        content: "Featured Story";
+        position: absolute;
+        left: 18px;
+        bottom: 18px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.28);
+        border: 1px solid rgba(255, 255, 255, 0.14);
+        backdrop-filter: blur(8px);
+        font-weight: 600;
+      }
+
+      .hero-side h3 {
+        font-size: 1.5rem;
+        line-height: 1.35;
+        margin-bottom: 10px;
+      }
+
+      .hero-side p {
+        color: var(--muted);
+        line-height: 1.75;
+      }
+
+      .section {
+        padding: 28px 0;
+      }
+
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 20px;
+        margin-bottom: 22px;
+      }
+
+      .section-head h2 {
+        font-size: clamp(1.5rem, 3vw, 2.2rem);
+      }
+
+      .section-head p {
+        color: var(--muted);
+        max-width: 560px;
+        line-height: 1.7;
+      }
+
+      .chips {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .chip {
+        padding: 10px 16px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        color: #dbeafe;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 22px;
+      }
+
+      .card {
+        border-radius: 24px;
+        overflow: hidden;
+        transition: 0.3s ease;
+      }
+
+      .card-cover {
+        height: 220px;
+      }
+
+      .cover-1 {
+        background:
+          linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.2)),
+          url("https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=1200&q=80")
+            center/cover;
+      }
+
+      .cover-2 {
+        background:
+          linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.2)),
+          url("https://images.unsplash.com/photo-1455390582262-044cdead277a?auto=format&fit=crop&w=1200&q=80")
+            center/cover;
+      }
+
+      .cover-3 {
+        background:
+          linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.2)),
+          url("https://images.unsplash.com/photo-1515879218367-8466d910aaa4?auto=format&fit=crop&w=1200&q=80")
+            center/cover;
+      }
+
+      .card-body {
+        padding: 22px;
+      }
+
+      .meta {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-wrap: wrap;
+        font-size: 0.9rem;
+        color: #cbd5e1;
+        margin-bottom: 14px;
+      }
+
+      .badge {
+        padding: 7px 12px;
+        border-radius: 999px;
+        background: rgba(124, 58, 237, 0.18);
+        color: #ddd6fe;
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .card h3 {
+        font-size: 1.22rem;
+        line-height: 1.45;
+        margin-bottom: 12px;
+      }
+
+      .card p {
+        color: var(--muted);
+        line-height: 1.75;
+        margin-bottom: 18px;
+      }
+
+      .read-more {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #a5f3fc;
+        font-weight: 600;
+      }
+
+      .feature-row {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 22px;
+      }
+
+      .feature-big,
+      .mini-list,
+      .newsletter {
+        border-radius: 28px;
+      }
+
+      .feature-big {
+        background:
+          linear-gradient(
+            135deg,
+            rgba(124, 58, 237, 0.22),
+            rgba(6, 182, 212, 0.18)
+          ),
+          rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--line);
+        padding: 28px;
+        box-shadow: var(--shadow);
+      }
+
+      .feature-big h3 {
+        font-size: 1.8rem;
+        line-height: 1.3;
+        margin: 14px 0 12px;
+      }
+
+      .feature-big p {
+        color: var(--muted);
+        line-height: 1.8;
+        margin-bottom: 20px;
+      }
+
+      .stats {
+        display: flex;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+
+      .stat {
+        min-width: 120px;
+        padding: 16px;
+        border-radius: 18px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .stat strong {
+        display: block;
+        font-size: 1.3rem;
+        margin-bottom: 4px;
+      }
+
+      .stat span {
+        color: var(--muted);
+        font-size: 0.92rem;
+      }
+
+      .mini-list {
+        display: grid;
+        gap: 16px;
+      }
+
+      .mini-item {
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid var(--line);
+        border-radius: 22px;
+        padding: 18px;
+        transition: 0.3s ease;
+      }
+
+      .mini-item:hover {
+        transform: translateY(-4px);
+        background: rgba(255, 255, 255, 0.09);
+      }
+
+      .mini-item h4 {
+        margin: 10px 0 8px;
+        font-size: 1.08rem;
+        line-height: 1.45;
+      }
+
+      .mini-item p {
+        color: var(--muted);
+        line-height: 1.65;
+        font-size: 0.96rem;
+      }
+
+      .newsletter {
+        margin-top: 34px;
+        padding: 28px;
+        background:
+          linear-gradient(
+            135deg,
+            rgba(124, 58, 237, 0.22),
+            rgba(6, 182, 212, 0.16)
+          ),
+          rgba(255, 255, 255, 0.06);
+      }
+
+      .newsletter-wrap {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 18px;
+        align-items: center;
+      }
+
+      .newsletter h3 {
+        font-size: 1.6rem;
+        margin-bottom: 8px;
+      }
+
+      .newsletter p {
+        color: var(--muted);
+        line-height: 1.7;
+      }
+
+      .newsletter-form {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .newsletter-form input {
+        min-width: 260px;
+        padding: 15px 18px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        background: rgba(255, 255, 255, 0.08);
+        outline: none;
+        color: white;
+      }
+
+      .newsletter-form input::placeholder {
+        color: #cbd5e1;
+      }
+
+      .newsletter-form button {
+        border: 0;
+        padding: 15px 20px;
+        border-radius: 16px;
+        font-weight: 700;
+        color: white;
+        cursor: pointer;
+        background: linear-gradient(135deg, var(--primary), var(--secondary));
+      }
+
+      .footer {
+        padding: 36px 0 56px;
+        color: #94a3b8;
+      }
+
+      .footer-inner {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 20px;
+        flex-wrap: wrap;
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding-top: 24px;
+      }
+
+      .socials {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+
+      .socials a {
+        padding: 10px 14px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.06);
+        color: #cbd5e1;
+      }
+
+      @media (max-width: 1024px) {
+        .hero-grid,
+        .feature-row,
+        .newsletter-wrap,
+        .grid {
+          grid-template-columns: 1fr;
+        }
+
+        .nav-links {
+          display: none;
+        }
+
+        .hero-main {
+          padding: 30px;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .container {
+          width: min(100% - 20px, var(--max-width));
+        }
+
+        .hero {
+          padding-top: 28px;
+        }
+
+        .hero-main,
+        .hero-side,
+        .feature-big,
+        .newsletter,
+        .card {
+          border-radius: 22px;
+        }
+
+        .hero-main h1 {
+          font-size: 2.2rem;
+        }
+
+        .newsletter-form input,
+        .newsletter-form button,
+        .btn-primary,
+        .btn-secondary {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="blur blur-1"></div>
+    <div class="blur blur-2"></div>
+
+    <div class="site">
+      <header class="navbar">
+        <div class="container nav-inner">
+          <a href="#" class="logo">
+            <div class="logo-badge">B</div>
+            <span>BlogSpace</span>
+          </a>
+
+          <nav class="nav-links">
+            <a href="#" class="active">Trang chủ</a>
+            <a href="#">Bài viết</a>
+            <a href="#">Chủ đề</a>
+            <a href="#">Xu hướng</a>
+            <a href="#">Liên hệ</a>
+          </nav>
+
+          <a href="#" class="nav-btn">Bắt đầu</a>
+        </div>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="container hero-grid">
+            <div class="hero-main">
+              <div class="eyebrow">✨ Blog hiện đại cho cá nhân & startup</div>
+              <h1>
+                Viết về ý tưởng,
+                <span>công nghệ</span>
+                và cảm hứng mỗi ngày
+              </h1>
+              <p>
+                Một giao diện blog đẹp, tối giản nhưng nổi bật. Phù hợp để làm
+                trang cá nhân, blog chia sẻ kiến thức, portfolio viết bài hoặc
+                landing page nội dung.
+              </p>
+              <div class="hero-actions">
+                <a href="#" class="btn-primary">Đọc bài mới</a>
+                <a href="#" class="btn-secondary">Khám phá chủ đề</a>
+              </div>
+            </div>
+
+            <div class="hero-side">
+              <div class="hero-image"></div>
+              <div>
+                <div class="meta">
+                  <span class="badge">Nổi bật</span>
+                  <span>8 phút đọc</span>
+                </div>
+                <h3>
+                  Thiết kế blog đẹp không chỉ là màu sắc, mà là trải nghiệm
+                </h3>
+                <p>
+                  Kết hợp typography rõ ràng, khoảng trắng hợp lý và hiệu ứng
+                  tinh tế để tạo nên một giao diện nhìn sang hơn hẳn.
+                </p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container">
+            <div class="section-head">
+              <div>
+                <h2>Chủ đề nổi bật</h2>
+                <p>
+                  Chọn một lĩnh vực để bắt đầu đọc những bài viết chất lượng,
+                  hiện đại và dễ theo dõi.
+                </p>
+              </div>
+              <div class="chips">
+                <span class="chip">UI/UX</span>
+                <span class="chip">Frontend</span>
+                <span class="chip">AI</span>
+                <span class="chip">Productivity</span>
+              </div>
+            </div>
+
+            <div class="grid">
+              <article class="card">
+                <div class="card-cover cover-1"></div>
+                <div class="card-body">
+                  <div class="meta">
+                    <span class="badge">Design</span>
+                    <span>12/05/2026</span>
+                  </div>
+                  <h3>7 nguyên tắc giúp giao diện blog nhìn cao cấp hơn</h3>
+                  <p>
+                    Từ màu nền, khối nội dung, button cho tới typography, mọi
+                    thứ cần nhất quán để tạo cảm giác chuyên nghiệp.
+                  </p>
+                  <a href="#" class="read-more">Đọc tiếp →</a>
+                </div>
+              </article>
+
+              <article class="card">
+                <div class="card-cover cover-2"></div>
+                <div class="card-body">
+                  <div class="meta">
+                    <span class="badge">Writing</span>
+                    <span>14/05/2026</span>
+                  </div>
+                  <h3>Cách viết blog ngắn nhưng vẫn cuốn và có chiều sâu</h3>
+                  <p>
+                    Một bài viết tốt không cần quá dài. Quan trọng là mở bài đủ
+                    hút, bố cục rõ và kết thúc có điểm nhớ.
+                  </p>
+                  <a href="#" class="read-more">Đọc tiếp →</a>
+                </div>
+              </article>
+
+              <article class="card">
+                <div class="card-cover cover-3"></div>
+                <div class="card-body">
+                  <div class="meta">
+                    <span class="badge">Code</span>
+                    <span>16/05/2026</span>
+                  </div>
+                  <h3>HTML CSS hiện đại: ít code hơn nhưng hiệu quả hơn</h3>
+                  <p>
+                    Dùng grid, flexbox, blur, gradient và spacing tốt sẽ giúp
+                    giao diện đẹp hơn mà không cần framework nặng.
+                  </p>
+                  <a href="#" class="read-more">Đọc tiếp →</a>
+                </div>
+              </article>
+            </div>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="container feature-row">
+            <div class="feature-big">
+              <div class="eyebrow">🚀 Xu hướng tuần này</div>
+              <h3>
+                Blog đang dần chuyển từ “nhiều chữ” sang “đọc dễ, nhìn đẹp”
+              </h3>
+              <p>
+                Người dùng thích các bài viết có cấu trúc tốt, hình ảnh đẹp,
+                font dễ đọc, nhấn mạnh đúng chỗ và tối ưu cho mobile. Một blog
+                tốt bây giờ không chỉ là nơi đăng bài, mà còn là trải nghiệm
+                thương hiệu cá nhân.
+              </p>
+              <a href="#" class="btn-primary">Xem phân tích</a>
+
+              <div class="stats">
+                <div class="stat">
+                  <strong>120K</strong>
+                  <span>Lượt đọc</span>
+                </div>
+                <div class="stat">
+                  <strong>4.9/5</strong>
+                  <span>Đánh giá</span>
+                </div>
+                <div class="stat">
+                  <strong>38+</strong>
+                  <span>Bài nổi bật</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mini-list">
+              <article class="mini-item">
+                <span class="badge">UI Trend</span>
+                <h4>Glassmorphism vẫn đẹp nếu dùng đúng mức</h4>
+                <p>
+                  Chỉ nên dùng cho block nổi bật, tránh lạm dụng để không làm
+                  giao diện bị rối.
+                </p>
+              </article>
+
+              <article class="mini-item">
+                <span class="badge">Typography</span>
+                <h4>Font đẹp quyết định 50% cảm giác cao cấp</h4>
+                <p>
+                  Ưu tiên font sạch, spacing thoáng và line-height dễ đọc trên
+                  cả desktop lẫn mobile.
+                </p>
+              </article>
+
+              <article class="mini-item">
+                <span class="badge">Performance</span>
+                <h4>Trang đẹp vẫn phải tải nhanh</h4>
+                <p>
+                  Thiết kế tốt là thiết kế cân bằng giữa thẩm mỹ, tốc độ và trải
+                  nghiệm người dùng.
+                </p>
+              </article>
+            </div>
+          </div>
+
+          <div class="container">
+            <div class="newsletter">
+              <div class="newsletter-wrap">
+                <div>
+                  <h3>Nhận bài viết mới mỗi tuần</h3>
+                  <p>
+                    Đăng ký để nhận nội dung về thiết kế, lập trình và cách xây
+                    dựng blog cá nhân đẹp, hiệu quả.
+                  </p>
+                </div>
+
+                <form class="newsletter-form">
+                  <input type="email" placeholder="Nhập email của bạn" />
+                  <button type="submit">Đăng ký</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="footer">
+        <div class="container footer-inner">
+          <p>© 2026 BlogSpace. Thiết kế hiện đại bằng HTML + CSS.</p>
+          <div class="socials">
+            <a href="#">Facebook</a>
+            <a href="#">Instagram</a>
+            <a href="#">Github</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </body>
+</html>
