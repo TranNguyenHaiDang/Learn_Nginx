@@ -6,7 +6,7 @@ services:
     ports:
       - "80:80"
     volumes:
-      - ./nginx/conf.d/default.conf:/etc/nginx/conf.d/default.conf
-      - ./sites/shop:/usr/share/nginx/shop
-      - ./sites/blog:/usr/share/nginx/blog
-      - ./sites/404:/usr/share/nginx/html
+      - ./nginx/conf.d/default.conf:/etc/nginx/conf.d/default.conf # Mount file cấu hình server block vào container
+      - ./nginx/nginx.conf:/etc/nginx/nginx.conf # Mount file cấu hình nginx chính vào container
+      - ./sites/dist:/usr/share/nginx/dist # Mount thư mục chứa file HTML, CSS, JS vào container
+      - ./assets/images:/usr/share/nginx/assets/images # Mount thư mục chứa ảnh tĩnh vào container
